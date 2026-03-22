@@ -4,9 +4,9 @@ Common issues and how to fix them.
 
 ---
 
-## API Key Issues
+## Authentication Issues
 
-**"Authentication error" or 401**
+**"Authentication error" or 401 (Track 1)**
 
 Your API key isn't set or is invalid.
 
@@ -19,6 +19,26 @@ export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 Make sure you're using the right key from [console.anthropic.com](https://console.anthropic.com/).
+
+**"Missing authentication" or login errors (Tracks 2 & 3)**
+
+The Claude Agent SDK authenticates through Claude Code. If you're using a Claude subscription:
+
+```bash
+# Check auth status
+claude doctor
+
+# Re-authenticate
+claude
+# or inside a session:
+/login
+```
+
+If `claude doctor` shows auth errors after logging in, try restarting your terminal. Your subscription credentials are stored locally — you shouldn't need to log in again.
+
+The free Claude.ai plan does not include Claude Code access. You need Pro, Max, Teams, or Enterprise.
+
+If you'd rather use an API key instead of your subscription, set `ANTHROPIC_API_KEY` and the SDK will use that.
 
 ---
 
@@ -65,7 +85,7 @@ npm install -g @anthropic-ai/claude-code
 
 **"claude doctor" shows errors**
 
-Follow the specific guidance from `claude doctor`. Common issues: Node.js version too old (need 18+), missing authentication.
+Follow the specific guidance from `claude doctor`. Common issues: Node.js version too old (need 18+), missing authentication (run `claude` to log in with your subscription, or set `ANTHROPIC_API_KEY`).
 
 **MCP server won't connect**
 

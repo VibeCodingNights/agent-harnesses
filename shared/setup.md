@@ -4,11 +4,38 @@ Everything you need before the first exercise.
 
 ---
 
-## API Key
+## Authentication
 
-You need an Anthropic API key. Get one at [console.anthropic.com](https://console.anthropic.com/).
+There are two ways to authenticate, depending on which track you're working in.
 
-Set it as an environment variable:
+### Option A: Claude Subscription (Tracks 2 & 3)
+
+If you have a Claude Pro, Max, Teams, or Enterprise subscription, you can authenticate directly through your subscription. No API key needed.
+
+```bash
+# Install Claude Code CLI first (see Track 2 setup below)
+npm install -g @anthropic-ai/claude-code
+
+# Log in with your subscription
+claude
+
+# Follow the browser prompt to authenticate
+# Your credentials are stored — you won't need to log in again
+```
+
+This uses OAuth to authenticate against your existing Claude subscription. The Claude Agent SDK picks up this authentication automatically.
+
+To switch accounts later:
+```bash
+# Inside a Claude Code session
+/login
+```
+
+> **Note:** The free Claude.ai plan does not include Claude Code access. You need a paid subscription (Pro, Max, Teams, or Enterprise).
+
+### Option B: API Key (Track 1, or if you prefer)
+
+Track 1 uses the raw `anthropic` Python library, which requires an API key. Get one at [console.anthropic.com](https://console.anthropic.com/).
 
 ```bash
 export ANTHROPIC_API_KEY=your-key-here
@@ -16,7 +43,9 @@ export ANTHROPIC_API_KEY=your-key-here
 
 Add it to your shell profile (`.bashrc`, `.zshrc`) so it persists.
 
-### Alternative providers
+API keys also work for Tracks 2 & 3 — the SDK will use `ANTHROPIC_API_KEY` if set. But if you already have a Claude subscription, Option A is simpler.
+
+### Cloud providers
 
 If you're using Claude through a cloud provider:
 
@@ -62,6 +91,10 @@ The Claude Agent SDK runs on top of Claude Code.
 ```bash
 # Install Claude Code CLI
 npm install -g @anthropic-ai/claude-code
+
+# Authenticate (if you haven't already)
+# With a subscription: run `claude` and follow the browser login
+# With an API key: export ANTHROPIC_API_KEY=your-key
 
 # Verify it works
 claude --version
@@ -115,7 +148,7 @@ Any editor works. If you're using Claude Code as your editor, it's worth noting 
 
 ## Verify Everything Works
 
-Run this to confirm your setup:
+### Track 1 (API key)
 
 ```python
 # test_setup.py
@@ -131,3 +164,15 @@ print(response.content[0].text)
 ```
 
 If it prints "harness ready" (or close), you're good.
+
+### Tracks 2 & 3 (SDK)
+
+```bash
+# Verify Claude Code is authenticated
+claude doctor
+
+# Quick smoke test
+claude -p "Say 'harness ready' and nothing else."
+```
+
+If `claude doctor` shows no auth errors and the smoke test responds, you're set. No API key needed if you authenticated with your subscription.
