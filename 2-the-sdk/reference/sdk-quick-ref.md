@@ -142,19 +142,23 @@ Place in project root. Loaded when `setting_sources=["project"]`.
 
 ## Auth
 
+The SDK authenticates through Claude Code. Two options:
+
 ```bash
-# Direct API key
+# Option 1: Claude subscription (Pro, Max, Teams, Enterprise)
+# Run `claude` and log in via the browser — the SDK uses this automatically.
+# No API key needed.
+
+# Option 2: API key
 export ANTHROPIC_API_KEY=your-key
 
-# Amazon Bedrock
-export CLAUDE_CODE_USE_BEDROCK=1
-
-# Google Vertex AI
-export CLAUDE_CODE_USE_VERTEX=1
-
-# Azure AI Foundry
-export CLAUDE_CODE_USE_FOUNDRY=1
+# Cloud providers
+export CLAUDE_CODE_USE_BEDROCK=1   # Amazon Bedrock
+export CLAUDE_CODE_USE_VERTEX=1    # Google Vertex AI
+export CLAUDE_CODE_USE_FOUNDRY=1   # Azure AI Foundry
 ```
+
+Verify auth: `claude doctor`
 
 ---
 

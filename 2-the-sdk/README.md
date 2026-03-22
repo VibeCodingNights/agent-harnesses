@@ -24,8 +24,9 @@ The goal of this track isn't to learn the SDK's API surface. It's to understand 
 Read [anatomy.md](anatomy.md) first. It maps every SDK concept to what you built in Track 1. If you skipped Track 1, anatomy.md still works — but you'll understand it better if you've felt the gaps yourself.
 
 You need:
-- Claude Agent SDK installed (see [setup](../shared/setup.md))
-- An Anthropic API key
+- Claude Code CLI installed and authenticated (see [setup](../shared/setup.md))
+- A Claude subscription (Pro, Max, Teams, Enterprise) **or** an Anthropic API key
+- Claude Agent SDK installed (`pip install claude-agent-sdk`)
 - Node.js 18+ (for MCP server exercise)
 
 ---
